@@ -131,6 +131,8 @@ function daSemana(ini){const r=[];
  itens(ini,"semana").forEach(([id,t])=>r.push([id,t,ini]));return r}
 
 let filtro="";
+const limpo=s=>String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/\s+/g," ").trim();
+const repetida=(nome,id)=>Object.entries(tarefas).find(([k,x])=>k!==id&&limpo(x.nome)===limpo(nome));
 function desenhar(){
  const hoje=new Date();
  $("#sub").textContent=`${eu?"Oi, "+NOME[eu]+"! ":""}${DIAS[dow(hoje)]}, ${br(hoje)}`;
@@ -170,7 +172,7 @@ function desenhar(){
   <button class="pri">Salvar</button>${editando?'<button type="button" data-cancela>Cancelar</button>':""}</form></section>`;
   const tem=new Set(Object.values(tarefas).map(x=>x.nome));
   h+=bloco("💡 Ideias (toque para usar)",`<div class="chips">${IDEIAS.map(([e,n],i)=>tem.has(n)?"":`<button data-ideia="${i}">${e} ${n}</button>`).join("")}</div>`);
-  h+=Object.entries(TIPOS).map(([tipo,n])=>{const l=Object.entries(tarefas).filter(([,x])=>x.tipo===tipo);return l.length?bloco(n,l.map(([id,x])=>`<div class="c"><span class="em">${esc(x.emoji||"🏠")}</span><div class="n"><b>${esc(x.nome)}</b><small>${tipo==="dias"?(x.dias.length===7?"Todo dia":x.dias.map(i=>DIAS[i]).join(", ")):""}</small></div><button class="mini" data-edita="${id}" aria-label="Editar">✏️</button><button class="mini" data-apaga="${id}" aria-label="Excluir">🗑️</button></div>`).join("")):""}).join("")+`</div>`;
+  h+=Object.entries(TIPOS).map(([tipo,n])=>{const l=Object.entries(tarefas).filter(([,x])=>x.tipo===tipo);return l.length?bloco(n,l.map(([id,x])=>`<div class="c"><span class="em">${esc(x.emoji||"🏠")}</span><div class="n"><b>${esc(x.nome)}</b><small>${tipo==="dias"?(x.dias.length===7?"Todo dia":x.dias.map(i=>DIAS[i]).join(", ")):""}</small>${repetida(x.nome,id)?'<small class="late">⚠️ Nome repetido: apague a que não quiser</small>':""}</div><button class="mini" data-edita="${id}" aria-label="Editar">✏️</button><button class="mini" data-apaga="${id}" aria-label="Excluir">🗑️</button></div>`).join("")):""}).join("")+`</div>`;
  }
  $("#app").innerHTML=h;
 }
@@ -206,7 +208,8 @@ document.addEventListener("click",e=>{
 document.addEventListener("submit",e=>{
  e.preventDefault();const f=new FormData(e.target),tipo=f.get("tipo"),dias=f.getAll("dia").map(Number);
  if(tipo==="dias"&&!dias.length)return alert("Marque pelo menos um dia.");
- const id=editando||"t"+Date.now();
+ const id=editando||"t"+Date.now(),igual=repetida(f.get("nome"),id);
+ if(igual)return alert(`Já existe a tarefa "${igual[1].nome}". Para mudar os dias, toque no ✏️ dela em vez de criar outra.`);
  editando=null;
  gravar("tarefas",id,{emoji:f.get("emoji").trim()||"✨",nome:f.get("nome").trim(),tipo,dias:tipo==="dias"?dias:[],quem:f.get("quem"),primeiro:f.get("primeiro"),inicio:tarefas[id]?.inicio||iso(new Date())});
 });
