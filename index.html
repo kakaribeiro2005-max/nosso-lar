@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#dcebf6">
+<title>Nosso Lar</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icone.png">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f8fa;--card:#fffefd;--tx:#34495e;--mu:#7b8a99;--az:#5585ad;--soft:#dcebf6;--ln:#e1e8ef;--lar:#e59a66;--quente:#fde8d8;--ca:#5585ad;--ka:#d98a55;--er:#bd4b3c}
+body[data-tema=mar]{--bg:#eff6fb;--card:#fcfeff;--tx:#23415c;--mu:#6d869c;--az:#3f7cac;--soft:#d3e8f6;--ln:#d5e6f1}
+body[data-tema=salvia]{--bg:#f4f6ee;--card:#fefffb;--tx:#45503a;--mu:#85907a;--az:#718a5c;--soft:#e1e9d3;--ln:#dee5d1;--ca:#c08a55}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:500 16px Quicksand,system-ui,sans-serif;padding-bottom:96px}
+header{text-align:center;padding:calc(14px + env(safe-area-inset-top)) 12px 12px;background:var(--soft);border-radius:0 0 36px 36px;position:relative}
+header svg{width:92px;height:70px}h1{font:700 40px/1.1 'Dancing Script',cursive;margin:0;color:var(--az)}header small{color:var(--tx)}
+#tema{position:absolute;right:12px;top:calc(12px + env(safe-area-inset-top));border-radius:99px;width:40px;height:40px;padding:0}
+main{max-width:1100px;margin:auto;padding:12px}
+h2{display:inline-block;background:var(--soft);border-radius:99px;padding:5px 16px;font-size:14px;margin:18px 0 10px;text-transform:uppercase;letter-spacing:.06em}
+.grade{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));align-items:start}
+.bloco{background:var(--card);border:1.5px solid var(--ln);border-radius:26px;padding:4px 14px 12px;box-shadow:0 4px 14px #0000000a}
+.bloco.hoje{border-color:var(--az);border-width:2.5px}
+.c{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1.5px dotted var(--ln)}.c:last-child{border:0}
+.c .n{flex:1;min-width:0}.c.ok .n b{text-decoration:line-through;opacity:.55}.c small{display:block;color:var(--mu)}.late{color:var(--er)!important}
+.em{font-size:22px;background:var(--soft);border-radius:50%;width:38px;height:38px;display:grid;place-items:center;flex:none}
+button,input,select,textarea{font:inherit;color:inherit;border:1.5px solid var(--ln);background:var(--card);border-radius:16px;padding:8px 12px;max-width:100%}
+button{cursor:pointer}.pri{background:var(--az);color:#fff;border-color:var(--az)}
+.chk{width:34px;height:34px;border-radius:50%;padding:0;flex:none;color:transparent;border:2px solid var(--az)}.ok .chk{background:var(--az);color:#fff}
+.tag{color:#fff;border-radius:99px;padding:3px 11px;font-size:13px;border:0;flex:none}
+.caio{background:var(--ca)}.kauhan{background:var(--ka)}.ambos{background:var(--az)}
+.mini{padding:4px 9px;font-size:13px}
+.bar{display:flex;gap:8px;margin:10px 0;align-items:center;justify-content:center;flex-wrap:wrap}.bar button{border-radius:99px}.bar .on{background:var(--az);color:#fff}
+.prog{height:14px;background:var(--soft);border-radius:99px;overflow:hidden;margin:6px 0}.prog i{display:block;height:100%;background:var(--az);border-radius:99px;transition:width .4s}
+nav{position:fixed;bottom:10px;left:10px;right:10px;max-width:520px;margin:0 auto calc(env(safe-area-inset-bottom));background:var(--card);border:1.5px solid var(--ln);border-radius:30px;display:flex;padding:6px;box-shadow:0 6px 24px #0002;z-index:2}
+nav button{flex:1;border:0;border-radius:24px;padding:6px 2px;font-size:12px}nav button span{display:block;font-size:20px}nav .on{background:var(--soft)}
+form{display:grid;gap:10px}.dias{display:flex;gap:6px;flex-wrap:wrap}.dias label{font-size:13px}
+.notas input,.notas textarea{width:100%;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.aviso{background:#fff0bf;color:#6b4a0c;border-radius:16px;padding:8px 12px;font-size:13px;text-align:center}
+.festa{position:fixed;font-size:26px;pointer-events:none;animation:sobe .9s ease-out forwards;z-index:3}
+@keyframes sobe{to{transform:translate(var(--x),-110px) rotate(40deg);opacity:0}}
+body:not([data-tema=mar]):not([data-tema=salvia]){h1,.pri,.bar .on{--az:#5585ad}h2,.em,.prog,nav .on{background:var(--quente)}.prog i{background:var(--lar)}.bloco.hoje{border-color:var(--lar)}.ambos{background:#7d8b99}header svg{--az:#e59a66;--ca:#5585ad}}
+.tag.caio{background:#d98a55}.tag.kauhan{background:#5585ad}
+</style>
+</head>
+<body>
+<header><button id="tema" title="Mudar cores" aria-label="Mudar cores">🎨</button><svg viewBox="0 0 92 70" aria-hidden="true"><path d="M20 34 46 12l26 22v30H20z" fill="#fffaf5"/><path d="M12 36 46 6l34 30" fill="none" stroke="var(--az)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M38 64V48a8 8 0 0 1 16 0v16z" fill="var(--az)"/><path d="M46 36c-12-7-6-15 0-9 6-6 12 2 0 9z" fill="var(--az)"/><g fill="var(--ca)"><ellipse cx="11" cy="52" rx="5" ry="10" transform="rotate(-25 11 52)"/><ellipse cx="81" cy="52" rx="5" ry="10" transform="rotate(25 81 52)"/></g></svg><h1>Nosso Lar</h1><small id="sub"></small></header>
+<main id="app">Carregando…</main>
+<nav id="nav"></nav>
+<script type="module">
+// ===== PREENCHA PARA SINCRONIZAR OS DOIS CELULARES =====
+const FIREBASE = {apiKey:"AIzaSyD-EZaEltDiezNS1vpiewVfi5YrZ182xg8",authDomain:"nosso-lar-kauhan.firebaseapp.com",projectId:"nosso-lar-kauhan",storageBucket:"nosso-lar-kauhan.firebasestorage.app",messagingSenderId:"226826297013",appId:"1:226826297013:web:f0df1a237d282a2e0a28fc"};
+const EMAILS = { "kakaribeiro2005@gmail.com":"kauhan" }; // para liberar o Caio: "email.dele@gmail.com":"caio"
+// =======================================================
+const NOME={caio:"Caio",kauhan:"Kauhan",ambos:"Os dois"};
+const DIAS=["Seg","Ter","Qua","Qui","Sex","Sáb","Dom"];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const data=s=>{const[a,m,d]=s.split("-").map(Number);return new Date(a,m-1,d,12)};
+const soma=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const dow=d=>(d.getDay()+6)%7;           // 0 = segunda
+const segunda=d=>soma(d,-dow(d));
+const br=d=>`${String(d.getDate()).padStart(2,"0")}/${String(d.getMonth()+1).padStart(2,"0")}`;
+
+let tarefas={}, marcas={}, notas={}, eu=null, aba="hoje", semana=0, editando=null, db, fs, erro="";
+
+// d = dias fixos [emoji, nome, dias 0=seg, quem]
+const TODOS=[0,1,2,3,4,5,6];
+const BASE={
+ dias:[["🛏️","Arrumar a cama",TODOS,"ambos"],["🍽️","Lavar a louça",TODOS],["🗑️","Tirar o lixo",TODOS],["🧽","Limpar pia e fogão",TODOS],["🧹","Varrer a casa",[0,2,4]],
+  ["🚽","Lavar o banheiro",[0,4]],["🧺","Lavar e estender roupa",[1,5]],["👕","Dobrar e guardar roupa",[3,6]],["🪣","Passar pano na casa",[2,5]],["🪞","Limpar espelhos",[3]],["🛁","Trocar toalhas",[0,3]],
+  ["🛌","Trocar roupa de cama",[5]],["🪶","Tirar poeira",[1]],["🛋️","Organizar a sala",[2]],["🧊","Limpar a geladeira",[5]],["🪴","Regar as plantas",[6]],["🛒","Fazer o mercado",[5],"ambos"]],
+ mes:[["🚪","Limpar portas e janelas"],["🌀","Limpar ventilador"],["🗄️","Limpar armários por dentro"],["🧼","Limpar paredes e azulejos"],["🪟","Lavar cortinas e tapetes"]],
+ bim:[["🍿","Limpar o micro-ondas por dentro"],["💨","Limpar o exaustor"],["⚙️","Limpar filtro da máquina de lavar"],["👚","Organizar o guarda-roupa"],["☀️","Colocar roupas e cobertas no sol"]],
+ sem:[["🎁","Separar roupas para doar","ambos"],["📂","Organizar documentos","ambos"],["💊","Descartar remédios vencidos"],["🛏️","Virar o colchão","ambos"],["💡","Limpar lustres e luminárias"]]};
+const IDEIAS=[["🔥","Limpar o forno"],["👔","Passar roupa"],["🐾","Cuidar do pet"],["🚗","Lavar o carro"],["🏡","Lavar a garagem"],["🍳","Fazer o jantar"],["🥗","Preparar marmitas"],["🧻","Repor papel e sabonete"],["👟","Organizar os sapatos"],["📦","Devolver coisas emprestadas"],["🚰","Trocar o galão de água"],["🌿","Limpar o quintal"]];
+const TIPOS={dias:"Em dias fixos",semana:"1x por semana",mes:"1x por mês",bim:"A cada 2 meses",sem:"A cada 6 meses"};
+const nova=(emoji,nome,tipo,dias,quem,i)=>({emoji,nome,tipo,dias,quem:quem||"alt",primeiro:i%2?"kauhan":"caio",inicio:iso(segunda(new Date()))});
+function sugeridas(){let i=0;
+ for(const[tipo,l]of Object.entries(BASE))for(const x of l){
+  gravar("tarefas",`b-${tipo}-${i}`,tipo==="dias"?nova(x[0],x[1],tipo,x[2],x[3],i):nova(x[0],x[1],tipo,[],x[2],i));i++}}
+
+// ---------- armazenamento ----------
+function salvarLocal(){try{localStorage.setItem("nosso-lar",JSON.stringify({tarefas,marcas,notas}))}catch(e){}}
+async function gravar(col,id,val,quieto){
+ const alvo={tarefas,marcas,notas}[col];
+ if(val===null)delete alvo[id];else alvo[id]=val;
+ if(!FIREBASE)salvarLocal();
+ if(!quieto)desenhar();
+ if(FIREBASE)try{const ref=fs.doc(db,col,id);await(val===null?fs.deleteDoc(ref):fs.setDoc(ref,val))}
+ catch(e){erro="Não salvou: "+e.code;desenhar()}
+}
+
+// ---------- regras de rodízio ----------
+const outro=p=>p==="caio"?"kauhan":"caio";
+const MESES={mes:1,bim:2,sem:6};
+const nPeriodo=(tipo,d)=>tipo==="semana"?Math.round(segunda(d)/6048e5):Math.floor((d.getFullYear()*12+d.getMonth())/MESES[tipo]);
+const fimPeriodo=(tipo,d)=>{if(tipo==="dias")return d;if(tipo==="semana")return soma(segunda(d),6);
+ const n=MESES[tipo];return new Date(d.getFullYear(),(Math.floor(d.getMonth()/n)+1)*n,0,12)};
+const vale=(t,d)=>iso(d)>=t.inicio&&t.dias.includes(dow(d));
+const chave=(id,t,d)=>id+"_"+(t.tipo==="dias"?iso(d):t.tipo==="semana"?"S"+iso(segunda(d)):t.tipo+nPeriodo(t.tipo,d));
+function responsavel(id,t,d){
+ const m=marcas[chave(id,t,d)];if(m&&m.quem)return m.quem;
+ if(["caio","kauhan","ambos"].includes(t.quem))return t.quem;
+ let n=0;
+ if(MESES[t.tipo])n=nPeriodo(t.tipo,d)-nPeriodo(t.tipo,data(t.inicio));
+ else if(t.tipo==="semana"||t.quem==="altsem")n=Math.round((segunda(d)-segunda(data(t.inicio)))/6048e5);
+ else for(let x=data(t.inicio);iso(x)<iso(d);x=soma(x,1))if(vale(t,x))n++;
+ return Math.abs(n)%2?outro(t.primeiro):t.primeiro;
+}
+const itens=(d,tipo)=>Object.entries(tarefas).filter(([,t])=>t.tipo===tipo&&(tipo==="dias"?vale(t,d):iso(fimPeriodo(tipo,d))>=t.inicio));
+const visiveis=(d,tipo)=>itens(d,tipo).filter(([id,t])=>!filtro||[filtro,"ambos"].includes(responsavel(id,t,d)));
+
+function cartao(id,t,d){
+ const k=chave(id,t,d),m=marcas[k]||{},q=responsavel(id,t,d),fim=fimPeriodo(t.tipo,d),atrasada=!m.feito&&iso(fim)<iso(new Date());
+ const txt=m.feito?"Feita ✨":atrasada?"Atrasada":t.tipo==="dias"?"":"Até "+br(fim);
+ return `<div class="c ${m.feito?"ok":""}"><span class="em">${esc(t.emoji||"🏠")}</span><div class="n"><b>${esc(t.nome)}</b><small class="${atrasada?"late":""}">${txt}</small></div>
+ <button class="tag ${q}" data-troca="${id}|${iso(d)}" title="Trocar responsável">${NOME[q]}</button>
+ <button class="chk" data-feito="${id}|${iso(d)}" aria-label="Concluir" aria-pressed="${!!m.feito}">✓</button></div>`;
+}
+const lista=(d,tipo)=>visiveis(d,tipo).map(([id,t])=>cartao(id,t,d)).join("");
+const bloco=(titulo,corpo,extra="")=>`<section class="bloco ${extra}"><h2>${titulo}</h2>${corpo||"<p>Nada por aqui 🌤️</p>"}</section>`;
+function progresso(pares){
+ const f=pares.filter(([id,t,d])=>marcas[chave(id,t,d)]?.feito).length,p=pares.length?Math.round(100*f/pares.length):0;
+ return `<div class="prog"><i style="width:${p}%"></i></div><small>${f} de ${pares.length} concluídas${p===100&&f?" · casa em dia! 🎉":""}</small>`;
+}
+function daSemana(ini){const r=[];
+ for(let i=0;i<7;i++){const d=soma(ini,i);itens(d,"dias").forEach(([id,t])=>r.push([id,t,d]))}
+ itens(ini,"semana").forEach(([id,t])=>r.push([id,t,ini]));return r}
+
+let filtro="";
+function desenhar(){
+ const hoje=new Date();
+ $("#sub").textContent=`${eu?"Oi, "+NOME[eu]+"! ":""}${DIAS[dow(hoje)]}, ${br(hoje)}`;
+ $("#nav").innerHTML=[["hoje","☀️","Hoje"],["semana","🗓️","Semana"],["rotina","🌙","Rotina"],["placar","🏆","Placar"],["tarefas","➕","Tarefas"]]
+  .map(([a,e,n])=>`<button data-aba="${a}" class="${aba===a?"on":""}"><span>${e}</span>${n}</button>`).join("");
+ let h=FIREBASE?"":`<div class="aviso">Modo teste: os dados ficam só neste aparelho.</div>`;
+ if(erro)h+=`<div class="aviso">${esc(erro)}</div>`;
+ const filtros=`<div class="bar">${[["","🤝 Todos"],["caio","Caio"],["kauhan","Kauhan"]].map(([v,n])=>`<button data-filtro="${v}" class="${filtro===v?"on":""}">${n}</button>`).join("")}</div>`;
+ if(!Object.keys(tarefas).length&&aba!=="tarefas")h+=`<div class="bar"><button class="pri" data-sug>Adicionar tarefas sugeridas</button></div>`;
+ else if(aba==="hoje"){
+  const todas=[...visiveis(hoje,"dias"),...visiveis(hoje,"semana")].map(([id,t])=>[id,t,hoje]);
+  h+=filtros+`<section class="bloco">${progresso(todas)}</section><div class="grade">`+bloco("Hoje",lista(hoje,"dias")+lista(hoje,"semana"),"hoje")+`</div>`;
+ }else if(aba==="semana"){
+  const ini=soma(segunda(hoje),semana*7),k=iso(ini),nt=notas[k]||{};
+  const campo=(c,ph)=>`<input data-nota="${k}|${c}" placeholder="${ph}" value="${esc(nt[c]||"")}">`;
+  h+=`<div class="bar"><button data-sem="-1" aria-label="Semana anterior">‹</button><b>${br(ini)} a ${br(soma(ini,6))}</b><button data-sem="1" aria-label="Próxima semana">›</button></div>`+filtros;
+  h+=`<div class="grade notas"><section class="bloco"><h2>Foco da semana</h2>${campo("foco","Ex.: faxina na cozinha")}<h2>⭐ Prioridades</h2>${campo("p1","1.")}${campo("p2","2.")}${campo("p3","3.")}</section>
+  <section class="bloco"><h2>✏️ Anotações e compras</h2><textarea rows="8" data-nota="${k}|texto" placeholder="Acabou o detergente...">${esc(nt.texto||"")}</textarea></section></div><div class="grade" style="margin-top:12px">`;
+  for(let i=0;i<7;i++){const d=soma(ini,i);h+=bloco(`${DIAS[i]} · ${br(d)}`,lista(d,"dias"),iso(d)===iso(hoje)?"hoje":"")}
+  if(visiveis(ini,"semana").length)h+=bloco("Qualquer dia",lista(ini,"semana"));
+  h+=`</div>`;
+ }else if(aba==="rotina"){
+  h+=filtros+`<div class="grade">`+[["mes","Do mês"],["bim","Do bimestre"],["sem","Do semestre"]].map(([t,n])=>bloco(n,lista(hoje,t))).join("")+`</div>`;
+ }else if(aba==="placar"){
+  const todas=daSemana(segunda(hoje));
+  h+=`<div class="grade">`+["caio","kauhan"].map(p=>bloco(NOME[p],progresso(todas.filter(([id,t,d])=>[p,"ambos"].includes(responsavel(id,t,d)))))).join("")+bloco("A casa toda",progresso(todas))+`</div><p style="text-align:center">Placar desta semana. Pequenas ações, grandes transformações 🧡</p>`;
+ }else{
+  const t=tarefas[editando]||{emoji:"✨",nome:"",tipo:"dias",dias:TODOS,quem:"alt",primeiro:"caio"};
+  const op=(v,n,a)=>`<option value="${v}" ${v===a?"selected":""}>${n}</option>`;
+  h+=`<div class="grade"><section class="bloco"><h2>${editando?"Editar tarefa":"Nova tarefa"}</h2><form id="f">
+  <input name="nome" placeholder="Nome da tarefa" required maxlength="60" value="${esc(t.nome)}">
+  <label>Desenho <input name="emoji" maxlength="4" size="3" value="${esc(t.emoji||"✨")}"></label>
+  <label>Frequência <select name="tipo">${Object.entries(TIPOS).map(([v,n])=>op(v,n,t.tipo)).join("")}</select></label>
+  <div class="dias" id="dias" ${t.tipo==="dias"?"":"hidden"}>${DIAS.map((n,i)=>`<label><input type="checkbox" name="dia" value="${i}" ${t.dias.includes(i)?"checked":""}>${n}</label>`).join("")}</div>
+  <label>Quem <select name="quem">${op("alt","Alterna a cada vez",t.quem)}${op("altsem","Alterna por semana",t.quem)}${op("caio","Sempre o Caio",t.quem)}${op("kauhan","Sempre o Kauhan",t.quem)}${op("ambos","Os dois juntos",t.quem)}</select></label>
+  <label>No rodízio, começa com <select name="primeiro">${op("caio","Caio",t.primeiro)}${op("kauhan","Kauhan",t.primeiro)}</select></label>
+  <button class="pri">Salvar</button>${editando?'<button type="button" data-cancela>Cancelar</button>':""}</form></section>`;
+  const tem=new Set(Object.values(tarefas).map(x=>x.nome));
+  h+=bloco("💡 Ideias (toque para usar)",`<div class="chips">${IDEIAS.map(([e,n],i)=>tem.has(n)?"":`<button data-ideia="${i}">${e} ${n}</button>`).join("")}</div>`);
+  h+=Object.entries(TIPOS).map(([tipo,n])=>{const l=Object.entries(tarefas).filter(([,x])=>x.tipo===tipo);return l.length?bloco(n,l.map(([id,x])=>`<div class="c"><span class="em">${esc(x.emoji||"🏠")}</span><div class="n"><b>${esc(x.nome)}</b><small>${tipo==="dias"?(x.dias.length===7?"Todo dia":x.dias.map(i=>DIAS[i]).join(", ")):""}</small></div><button class="mini" data-edita="${id}" aria-label="Editar">✏️</button><button class="mini" data-apaga="${id}" aria-label="Excluir">🗑️</button></div>`).join("")):""}).join("")+`</div>`;
+ }
+ $("#app").innerHTML=h;
+}
+function festa(x,y){for(const[i,e]of["✨","🧡","💙","⭐","✨"].entries()){const s=document.createElement("span");s.className="festa";s.textContent=e;s.style.cssText=`left:${x}px;top:${y}px;--x:${(i-2)*30}px`;document.body.append(s);setTimeout(()=>s.remove(),900)}}
+const TEMAS=["rose","mar","salvia"];
+const usarTema=t=>{document.body.dataset.tema=t;try{localStorage.setItem("tema",t)}catch(e){}};
+try{usarTema(localStorage.getItem("tema")||"rose")}catch(e){}
+
+document.addEventListener("change",e=>{
+ if(e.target.name==="tipo")$("#dias").hidden=e.target.value!=="dias";
+ if(e.target.dataset.nota){const[k,c]=e.target.dataset.nota.split("|");gravar("notas",k,{...notas[k],[c]:e.target.value},true)}
+});
+document.addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;const x=b.dataset;
+ if(b.id==="tema")return usarTema(TEMAS[(TEMAS.indexOf(document.body.dataset.tema)+1)%3]);
+ if(x.aba){aba=x.aba;editando=null;semana=0;scrollTo(0,0)}
+ else if("filtro" in x)filtro=x.filtro;
+ else if(x.sem)semana+=+x.sem;
+ else if("sug" in x)return sugeridas();
+ else if(x.ideia){const[em,n]=IDEIAS[x.ideia];$("#f [name=nome]").value=n;$("#f [name=emoji]").value=em;scrollTo({top:0,behavior:"smooth"});return}
+ else if(x.edita){editando=x.edita;scrollTo(0,0)}
+ else if("cancela" in x)editando=null;
+ else if(x.apaga){if(confirm("Excluir esta tarefa?"))gravar("tarefas",x.apaga,null);return}
+ else if(x.feito||x.troca){
+  const[id,dia]=(x.feito||x.troca).split("|"),t=tarefas[id],d=data(dia),k=chave(id,t,d),m={...marcas[k]};
+  if(x.feito){m.feito=!m.feito;if(m.feito){m.quem=responsavel(id,t,d);festa(e.clientX-20,e.clientY-20)}}
+  else{const q=responsavel(id,t,d),prox={caio:"kauhan",kauhan:"ambos",ambos:"caio"}[q];
+   if(!confirm(`Passar "${t.nome}" (só desta vez) para ${NOME[prox]}?`))return;m.quem=prox}
+  return gravar("marcas",k,m);
+ }else return;
+ desenhar();
+});
+document.addEventListener("submit",e=>{
+ e.preventDefault();const f=new FormData(e.target),tipo=f.get("tipo"),dias=f.getAll("dia").map(Number);
+ if(tipo==="dias"&&!dias.length)return alert("Marque pelo menos um dia.");
+ const id=editando||"t"+Date.now();
+ editando=null;
+ gravar("tarefas",id,{emoji:f.get("emoji").trim()||"✨",nome:f.get("nome").trim(),tipo,dias:tipo==="dias"?dias:[],quem:f.get("quem"),primeiro:f.get("primeiro"),inicio:tarefas[id]?.inicio||iso(new Date())});
+});
+
+async function iniciar(){
+ if(!FIREBASE){
+  let s;try{s=JSON.parse(localStorage.getItem("nosso-lar"))}catch(e){}
+  if(s){tarefas=s.tarefas;marcas=s.marcas;notas=s.notas||{};desenhar()}else sugeridas();
+  return;
+ }
+ const u="https://www.gstatic.com/firebasejs/10.12.2/firebase-";
+ const[{initializeApp},au,store]=await Promise.all([import(u+"app.js"),import(u+"auth.js"),import(u+"firestore.js")]);
+ const app=initializeApp(FIREBASE),auth=au.getAuth(app);fs=store;
+ db=fs.initializeFirestore(app,{localCache:fs.persistentLocalCache()});
+ let parar=[];
+ au.onAuthStateChanged(auth,user=>{
+  parar.forEach(p=>p());parar=[];
+  eu=user?EMAILS[user.email]:null;
+  if(!eu){
+   $("#nav").innerHTML="";
+   $("#app").innerHTML=(user?`<p>${esc(user.email)} não tem acesso.</p>`:"")+`<button class="pri" id="entrar">Entrar com Google</button>`;
+   $("#entrar").onclick=()=>au.signInWithPopup(auth,new au.GoogleAuthProvider()).catch(e=>alert(e.code));
+   return;
+  }
+  for(const col of["tarefas","marcas","notas"])parar.push(fs.onSnapshot(fs.collection(db,col),s=>{
+   const o={};s.forEach(d=>o[d.id]=d.data());if(col==="tarefas")tarefas=o;else if(col==="marcas")marcas=o;else notas=o;
+   if(!document.activeElement?.matches("input,textarea,select"))desenhar();
+  },e=>{erro="Erro ao ler: "+e.code;desenhar()}));
+ });
+}
+iniciar().catch(()=>$("#app").textContent="Não foi possível carregar. Verifique a internet.");
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>
